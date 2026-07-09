@@ -31,7 +31,7 @@ eps_p = -1.5
 c = 2
 penalty = -1_000_000
 
-A_min, A_max = 0.0, 10.0
+A_min, A_max = 0.1, 10.0
 p_min, p_max = 0.1, 20.0 
 n_A = 101 
 n_p = 200 
@@ -58,7 +58,7 @@ history_best_p = []
 history_params = [] # additional recording of parameter changes
 
 def get_reward(A, p):
-    if A < 0 or p <= 0: return penalty
+    if A <= 0 or p <= 0: return penalty
     Q = beta * (A ** eps_A) * (p ** eps_p)
     pi = (p - c) * Q - A
     return pi
@@ -179,12 +179,3 @@ plt.grid(True)
 
 plt.tight_layout()
 plt.show()
-"""Run Case i: one integrated firm chooses price and advertising."""
-
-from persuasive_ads.cli import main
-
-
-if __name__ == "__main__":
-    import sys
-
-    raise SystemExit(main(["--case", "case_i", *sys.argv[1:]]))
